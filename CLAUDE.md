@@ -24,8 +24,8 @@
 
 ## 이 컴퓨터에서 주의할 점
 - PowerShell에서 `npm`이 막힌다. `npm.cmd`를 쓴다 (예: `npm.cmd run dev`).
-- Git이 없다. 배포는 GitHub 웹사이트에 파일을 올리는 방식이다. 웹 업로드는 `.github` 같은 점(.)으로 시작하는 폴더를 빠뜨리므로 따로 안내한다.
-- `node_modules`와 `dist`는 올리지 않는다.
+- Git이 설치되어 있다 (2026-12-03, 2.56.1). 사용자가 "GitHub에 올려 줘"라고 하면 커밋하고 push 해서 배포한다. GitHub 저장소 이름은 `sanguo-game`.
+- `node_modules`와 `dist`는 올리지 않는다 (`.gitignore`).
 
 ## 작업 방식
 - 사용자는 개발 초보다. 설명과 답변은 한국어로, 쉬운 말로 한다.
