@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { BATTLEFIELD, HEX, PORTRAIT, SCREEN } from "../src/data/artSpec";
+import { BATTLEFIELD, HEX, LAYOUT, PORTRAIT, SCREEN } from "../src/data/artSpec";
 import { fieldSize, hexCenter, hexCorners } from "../src/rules/hex";
 
 describe("그림 규격", () => {
@@ -8,10 +8,21 @@ describe("그림 규격", () => {
     expect(HEX.height % HEX.pixelScale).toBe(0);
   });
 
-  it("전장이 화면 안에 들어가고 옆에 장수 정보 칸(160)이 남는다", () => {
+  it("지도 영역과 정보 영역(최소 높이)이 세로 화면을 위아래로 빈틈없이 나눈다", () => {
+    expect(LAYOUT.map.width).toBe(SCREEN.width);
+    expect(LAYOUT.info.width).toBe(SCREEN.width);
+    expect(LAYOUT.map.height + LAYOUT.info.minHeight).toBe(SCREEN.height);
+  });
+
+  it("전장이 지도 영역 안에 들어간다 (산이 위로 솟는 몫까지)", () => {
     const field = fieldSize(BATTLEFIELD.cols, BATTLEFIELD.rows);
-    expect(field.width + PORTRAIT.large.width).toBeLessThanOrEqual(SCREEN.width);
-    expect(field.height).toBeLessThanOrEqual(SCREEN.height - 60);
+    expect(field.width).toBeLessThanOrEqual(LAYOUT.map.width);
+    expect(field.height + HEX.tallExtra).toBeLessThanOrEqual(LAYOUT.map.height);
+  });
+
+  it("큰 초상화가 정보 영역에 들어가고 아래에 버튼 줄(80)이 남는다", () => {
+    expect(PORTRAIT.large.width).toBeLessThanOrEqual(LAYOUT.info.width);
+    expect(PORTRAIT.large.height + 80).toBeLessThanOrEqual(LAYOUT.info.minHeight);
   });
 
   it("초상화는 원본, 큰 것, 작은 것 모두 4:5", () => {

@@ -15,7 +15,9 @@ npm.cmd run dev      # 게임을 켜요. 나오는 주소(http://localhost:5173)
 
 같은 와이파이에 연결된 휴대폰에서는 `npm.cmd run dev`가 보여 주는 `Network:` 주소로 열 수 있어요. 끌 때는 터미널에서 `Ctrl + C`를 눌러요.
 
+- 지도 바로 열기: 주소 끝에 `?map`을 붙여요. `?map=xinye`처럼 도시 번호를 붙이면 그 도시 창까지 열려요.
 - 그림 규격 화면: 처음 화면의 **그림 규격 보기** 버튼, 또는 주소 끝에 `?spec`을 붙여요.
+- 도시, 세력, 길, 숫자는 `src/data/scenario.ts`에서 고쳐요.
 - 그림 크기 숫자는 `src/data/artSpec.ts`에 있어요.
 
 ## 시험하기

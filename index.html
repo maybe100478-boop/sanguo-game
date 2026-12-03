@@ -8,24 +8,31 @@
   <title>천하통일</title>
 </head>
 <body>
-  <!-- #app 은 항상 16:9 상자. 게임 그림과 HTML 창이 같은 상자 안에 겹친다 -->
+  <!-- #app 은 세로 화면. 컴퓨터에서는 9:16, 더 길쭉한 휴대폰에서는 정보 영역이 아래로 늘어난다 -->
   <div id="app">
-    <div id="game"></div>
+    <!-- 위: 지도 영역 (게임 그림, 540×560 비율) -->
+    <div id="map-area"><div id="game"></div></div>
+
+    <!-- 아래: 정보 영역 (HTML). 버튼은 엄지가 닿는 맨 아래 -->
+    <div id="info-area">
+      <div id="panel"></div>
+      <div class="actions">
+        <button type="button" id="back" class="small">← 처음 화면</button>
+      </div>
+    </div>
 
     <section id="title">
-      <h1>천하통일</h1>
-      <p class="sub">형주의 세 세력 · 201년</p>
-      <div class="buttons">
-        <button type="button" id="start">새로 시작</button>
-        <button type="button" id="show-spec">그림 규격 보기</button>
+      <div class="logo">
+        <h1>천하통일</h1>
+        <p class="sub">형주의 세 세력 · 201년</p>
       </div>
-      <p id="title-note" role="status">0단계 시험판: 아직 게임은 없어요. 화면이 잘 나오는지 확인해 주세요.</p>
+      <div class="buttons">
+        <p id="title-note">1단계 시험판: 형주 지도를 보고 도시를 눌러 보세요.</p>
+        <button type="button" id="start">새로 시작</button>
+        <button type="button" id="show-spec" class="quiet">그림 규격 보기</button>
+      </div>
     </section>
-
-    <button type="button" id="back" hidden>← 처음 화면</button>
   </div>
-
-  <div id="rotate" aria-hidden="true"><p>📱↻<br>휴대폰을 가로로 돌려 주세요</p></div>
   <script type="module" src="/src/main.ts"></script>
 </body>
 </html>
