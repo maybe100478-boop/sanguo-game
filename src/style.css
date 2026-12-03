@@ -1,0 +1,83 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #120f0b;
+  color: #f1e4c8;
+  font-family: "Noto Serif KR", "Nanum Myeongjo", "Batang", serif;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+body { display: grid; place-items: center; }
+
+/* 화면 크기에 상관없이 16:9 상자를 가장 크게 */
+#app {
+  position: relative;
+  width: min(100vw, calc(100dvh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  container-type: size;
+  overflow: hidden;
+}
+
+#game, #game canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* 글자 크기는 상자 높이에 맞춰 커지고 작아진다 (cqh = 상자 높이의 1%) */
+#title {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2cqh;
+  background: radial-gradient(ellipse at center, #3a2c1c 0%, #1b140d 70%);
+  text-align: center;
+}
+
+#title h1 {
+  margin: 0;
+  font-size: 15cqh;
+  letter-spacing: 1.5cqh;
+  color: #f3d98f;
+  text-shadow: 0 0.6cqh 0 #6b2416, 0 0 4cqh rgba(0, 0, 0, 0.8);
+}
+
+#title .sub { margin: 0 0 3cqh; font-size: 4cqh; color: #c9b994; }
+#title .buttons { display: flex; gap: 3cqh; }
+#title-note { margin: 2cqh 0 0; font-size: 3cqh; color: #a8987a; font-family: sans-serif; }
+
+button {
+  font: inherit;
+  font-size: 4cqh;
+  min-height: 9cqh;
+  padding: 1cqh 4cqh;
+  color: #f1e4c8;
+  background: #5a2a1a;
+  border: 0.4cqh solid #c99a4a;
+  border-radius: 1cqh;
+  cursor: pointer;
+}
+button:hover, button:focus-visible { background: #7a3a22; outline: none; }
+button:active { transform: translateY(0.3cqh); }
+
+#back { position: absolute; right: 1.5cqh; bottom: 1.5cqh; font-size: 3cqh; min-height: 7cqh; }
+
+/* 세로로 든 휴대폰에서는 돌려 달라고 안내 */
+#rotate { display: none; }
+@media (orientation: portrait) and (max-width: 700px) {
+  #rotate {
+    display: grid;
+    place-items: center;
+    position: fixed;
+    inset: 0;
+    background: #120f0b;
+    text-align: center;
+    font-size: 6vw;
+    line-height: 1.8;
+    z-index: 10;
+  }
+}

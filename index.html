@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#120f0b">
+  <title>천하통일</title>
+</head>
+<body>
+  <!-- #app 은 항상 16:9 상자. 게임 그림과 HTML 창이 같은 상자 안에 겹친다 -->
+  <div id="app">
+    <div id="game"></div>
+
+    <section id="title">
+      <h1>천하통일</h1>
+      <p class="sub">형주의 세 세력 · 201년</p>
+      <div class="buttons">
+        <button type="button" id="start">새로 시작</button>
+        <button type="button" id="show-spec">그림 규격 보기</button>
+      </div>
+      <p id="title-note" role="status">0단계 시험판: 아직 게임은 없어요. 화면이 잘 나오는지 확인해 주세요.</p>
+    </section>
+
+    <button type="button" id="back" hidden>← 처음 화면</button>
+  </div>
+
+  <div id="rotate" aria-hidden="true"><p>📱↻<br>휴대폰을 가로로 돌려 주세요</p></div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
