@@ -16,8 +16,13 @@
     <!-- 아래: 정보 영역 (HTML). 버튼은 엄지가 닿는 맨 아래 -->
     <div id="info-area">
       <div id="panel"></div>
+      <p id="toast" role="status" hidden></p>
       <div class="actions">
-        <button type="button" id="back" class="small">← 처음 화면</button>
+        <button type="button" id="back" class="small" aria-label="처음 화면">←</button>
+        <span id="turn-buttons" hidden>
+          <button type="button" id="recommend" class="quiet">추천대로</button>
+          <button type="button" id="end-turn">턴 종료 ▶</button>
+        </span>
       </div>
     </div>
 
@@ -28,6 +33,7 @@
       </div>
       <div class="buttons">
         <p id="title-note">1단계 시험판: 형주 지도를 보고 도시를 눌러 보세요.</p>
+        <button type="button" id="continue" hidden>이어서 하기</button>
         <button type="button" id="start">새로 시작</button>
         <button type="button" id="show-spec" class="quiet">그림 규격 보기</button>
       </div>

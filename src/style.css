@@ -148,3 +148,48 @@ button.quiet { background: transparent; }
 button.small { font-size: 4cqw; min-height: 11cqw; }
 button:hover, button:focus-visible { background: #7a3a22; outline: none; }
 button:active { transform: translateY(0.4cqw); }
+
+/* ---------- 2단계: 턴 버튼과 장수 카드 ---------- */
+/* 아래 버튼 줄: 왼쪽 작은 "처음 화면", 오른쪽에 추천대로와 턴 종료 (엄지가 닿는 자리) */
+#info-area .actions { justify-content: space-between; align-items: center; }
+#turn-buttons { display: flex; gap: 2.5cqw; }
+#back { min-width: 13cqw; padding: 0 3cqw; }
+#end-turn { background: #8a3a1e; font-weight: bold; }
+#toast {
+  position: absolute; left: 50%; bottom: calc(20cqw + env(safe-area-inset-bottom)); transform: translateX(-50%);
+  z-index: 4; margin: 0; padding: 2cqw 4cqw; border-radius: 2cqw; background: rgba(18, 15, 11, 0.92);
+  border: 0.4cqw solid #c99a4a; font-family: sans-serif; font-size: 3.6cqw; white-space: nowrap;
+}
+
+/* 지난달 결과 띠 */
+.report { display: flex; flex-direction: column; gap: 0.8cqw; padding: 2cqw 3cqw; background: #3a2c1a; border-left: 1.2cqw solid #f3d98f; border-radius: 1.5cqw; font-family: sans-serif; font-size: 3.5cqw; line-height: 1.45; }
+.report b { color: #f3d98f; font-family: inherit; }
+.report .warn { color: #ffb38a; }
+.report .quiet { color: #a8987a; }
+
+.store .per { color: #a8987a; font-family: sans-serif; font-size: 2.8cqw; }
+
+/* 장수 카드: 2줄로 나란히. 펼친 카드의 명령 버튼은 한 줄 전체를 쓴다 */
+.officers { display: grid; grid-template-columns: 1fr 1fr; gap: 2cqw; }
+.officer {
+  display: flex; flex-direction: column; gap: 0.8cqw; min-height: 0; padding: 1.8cqw 2.2cqw; text-align: left;
+  font-size: 4cqw; color: #f1e4c8; background: #2f261b; border: 0.5cqw solid #4a3b28; border-left: 1.4cqw solid var(--faction); border-radius: 1.5cqw;
+}
+button.officer:hover, button.officer:focus-visible { background: #3d3122; }
+.officer.open { border-color: #f3d98f; border-left-color: var(--faction); background: #3d3122; }
+.officer-top { display: flex; justify-content: space-between; align-items: center; gap: 1cqw; }
+.officer-top b { font-size: 4.2cqw; white-space: nowrap; }
+.officer-stats { color: #c9b994; font-size: 3cqw; letter-spacing: -0.1cqw; white-space: nowrap; }
+.loyalty { display: block; height: 1cqw; background: #120f0b; border-radius: 0.5cqw; overflow: hidden; }
+.loyalty i { display: block; height: 100%; background: #6aa86a; }
+.order { flex: none; padding: 0.3cqw 1.6cqw; border-radius: 1cqw; background: #5a4a2a; font-family: sans-serif; font-size: 3cqw; font-weight: bold; }
+.order.draft { background: #7a3a22; }
+.order.move { background: #2a4a7a; }
+.order.rest { background: #3a352d; color: #a8987a; }
+
+.orders { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6cqw; padding: 1.5cqw; background: #1e1811; border-radius: 1.5cqw; }
+.order-button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.3cqw; min-height: 13cqw; padding: 1cqw; font-size: 4cqw; }
+.order-button small { font-family: sans-serif; font-size: 2.8cqw; color: #e7cf98; }
+.order-button.chosen { background: #c99a4a; color: #1b140d; }
+.order-button.chosen small { color: #3a2c1a; }
+.order-button:disabled { opacity: 0.45; cursor: default; }

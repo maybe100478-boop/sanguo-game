@@ -23,9 +23,12 @@ export class MapScene extends Phaser.Scene {
 
   private initial: string | null = null;
 
-  init(data: { world: World; selected?: string | null }) {
+  private date = "";
+
+  init(data: { world: World; selected?: string | null; date?: string }) {
     this.world = data.world;
     this.initial = data.selected ?? null;
+    this.date = data.date ?? "";
   }
 
   create() {
@@ -39,6 +42,8 @@ export class MapScene extends Phaser.Scene {
     this.input.on("pointerdown", (_: Phaser.Input.Pointer, hits: Phaser.GameObjects.GameObject[]) => {
       if (hits.length === 0) this.select(null);
     });
+    // 지금 날짜 (왼쪽 위)
+    if (this.date) this.add.text(12, 10, this.date, { ...LABEL, fontSize: "22px" });
     if (this.initial) this.select(this.initial);
   }
 

@@ -1,6 +1,6 @@
 import { BATTLEFIELD, HEX, PORTRAIT, UNIT } from "../data/artSpec";
-import { FACTIONS, NO_OWNER_COLOR, PLAYER, type FactionId } from "../data/scenario";
-import { cityById, factionSummary, neighbors, shortNumber, type World } from "../rules/world";
+import { FACTIONS, PLAYER, type FactionId } from "../data/scenario";
+import { factionSummary, shortNumber, type World } from "../rules/world";
 
 // 정보 영역(화면 아래쪽 HTML)에 들어가는 내용: 형세 요약, 도시 창, 그림 규격 설명.
 
@@ -15,9 +15,6 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, className?: string, t
 }
 
 const faction = (id: FactionId | null) => FACTIONS.find(f => f.id === id);
-const ownerName = (id: FactionId | null) => faction(id)?.name ?? "주인 없음";
-const ownerColor = (id: FactionId | null) => faction(id)?.color ?? NO_OWNER_COLOR;
-const comma = (n: number) => n.toLocaleString("ko-KR");
 
 function dot(color: string) {
   const d = el("i", "dot");
@@ -42,48 +39,6 @@ export function showSummary(world: World) {
   const empty = world.cities.filter(c => c.owner === null);
   const hint = el("p", "hint", `주인 없는 도시 ${empty.length}곳: ${empty.map(c => c.name).join(", ")}. 도시를 누르면 자세히 볼 수 있어요.`);
   panel().replaceChildren(head, rows, hint);
-}
-
-/** 도시 창: 내정 수치 4개, 금·군량·병력, 이웃 도시 */
-export function showCity(world: World, id: string) {
-  const city = cityById(world, id);
-  if (!city) return showSummary(world);
-  const { stats } = city;
-
-  const head = el("div", "panel-head");
-  head.style.setProperty("--owner", ownerColor(city.owner));
-  const title = el("h2", undefined, city.name);
-  const owner = el("span", "owner");
-  owner.append(dot(ownerColor(city.owner)), ownerName(city.owner), ...(city.owner === PLAYER ? [el("span", "tag", "내 도시")] : []));
-  head.append(title, owner);
-
-  const bars = el("div", "bars");
-  for (const [label, value] of [["농업", stats.farm], ["상업", stats.trade], ["치안", stats.order], ["성벽", stats.wall]] as const) {
-    const bar = el("div", "bar");
-    const track = el("span", "track");
-    const fill = el("i");
-    fill.style.width = `${value}%`;
-    track.append(fill);
-    bar.append(el("span", "label", label), track, el("b", "num", String(value)));
-    bars.append(bar);
-  }
-
-  const stores = el("div", "stores");
-  for (const [label, value] of [["금", stats.gold], ["군량", stats.food], ["병력", stats.troops]] as const) {
-    const box = el("div", "store");
-    box.append(el("small", undefined, label), el("b", undefined, comma(value)));
-    stores.append(box);
-  }
-
-  const near = el("p", "near");
-  near.append(el("span", "label", "이웃"));
-  for (const n of neighbors(world, id)) {
-    const chip = el("span", "chip");
-    chip.append(dot(ownerColor(n.owner)), `${n.name} ${shortNumber(n.stats.troops)}`);
-    near.append(chip);
-  }
-
-  panel().replaceChildren(head, bars, stores, near);
 }
 
 /** 그림 규격 시험 화면의 정보 영역: 초상화 자리와 규격 설명 */
